@@ -1,0 +1,20 @@
+<launch>
+  <node pkg="ego_xtdrone_integration"
+        type="ground_truth_local_adapter.py"
+        name="iris_0_ego_ground_truth_adapter"
+        output="screen">
+    <param name="input_odometry" value="/iris_0/odometry"/>
+    <param name="input_camera_pose" value="/iris_0/camera/pose"/>
+    <param name="input_mavros_pose" value="/iris_0/mavros/local_position/pose"/>
+    <param name="input_mavros_velocity" value="/iris_0/mavros/local_position/velocity_local"/>
+    <param name="output_fsm_odometry" value="/vins_estimator/odometry"/>
+    <param name="output_grid_odometry" value="/xtdrone/iris_0/vins_estimator/odometry"/>
+    <param name="output_camera_pose" value="/iris_0/camera_pose"/>
+    <param name="output_frame" value="world"/>
+    <param name="output_child_frame" value="world"/>
+    <param name="velocity_timeout" value="0.5"/>
+    <param name="calibration_stable_duration" value="2.0"/>
+    <param name="calibration_min_samples" value="40"/>
+    <param name="calibration_max_speed" value="0.15"/>
+  </node>
+</launch>

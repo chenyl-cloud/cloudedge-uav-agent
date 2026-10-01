@@ -1,0 +1,169 @@
+{
+  "stage": "M4",
+  "frame": "world",
+  "units": "metres",
+  "origin": [
+    -13.0,
+    -35.5,
+    -3.5
+  ],
+  "upper_exclusive": [
+    13.0,
+    22.5,
+    3.5
+  ],
+  "resolution": 0.1,
+  "shape_xyz": [
+    260,
+    580,
+    70
+  ],
+  "array_order": "C; occupancy[ix,iy,iz]",
+  "occupied_rule": "occupancy != 0",
+  "outside_map": "blocked",
+  "inflated": true,
+  "inflation_xy": 0.49455556882192164,
+  "inflation_z": 0.4223387121408818,
+  "inflation_shape": "yaw-independent vertical cylinder after tilt envelope and safety margins",
+  "cell_semantics": "Every point of a free voxel cell is safe for the configured cylinder envelope; touching blocked cells counts as collision.",
+  "kernel_xy_offsets": 109,
+  "kernel_z_offsets": [
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "kernel_rule": "hypot(max(abs(dx)-1,0)*r,max(abs(dy)-1,0)*r)<=inflation_xy AND max(abs(dz)-1,0)*r<=inflation_z",
+  "composition": "dilate(raw obstacles) OR NOT erode(original indoor domain); map exterior forbidden",
+  "planning_domain_mask": "body-safe eroded domain only; physical obstacles additionally applied in occupancy",
+  "source_voxel_map": "voxels/voxel_map.npz",
+  "source_indoor_map": "voxels/indoor/indoor_voxel_map.npz",
+  "source_sha256": {
+    "voxels/voxel_map.npz": "9b6031700f49581457c21b1db71a2d3ac626ca49379d9f3366321df43c2c8217",
+    "voxels/metadata.json": "a76362848c7bb25462e2d13130cefd17ddb1d3a097c2ca89d1d6b18d7eb2e27c",
+    "voxels/indoor/indoor_voxel_map.npz": "ceaac02b713731b4a4e03fcc4bc6e3bd5163115db7453fb748d5835e52120c12",
+    "voxels/indoor/acceptance.json": "59be696179bdcb9aa8db5b70db3ca6b76d9fa7a99905655c45a4f76cc30ed95e",
+    "voxels/indoor/metadata.json": "7a57035484efed952dd2a164e1c97d3e4a75ae82c2ed8e562d523b632896be84",
+    "world/collision_world.npz": "557dcd783ed8087a5917f2a3dfd75bfc5d80893974be278348ec88d48da99ebf",
+    "m4_config.json": "58b668c701942449bf58b29c2d11c3cd4bcec4597dac80268102ec0830db1ce3"
+  },
+  "config": {
+    "vehicle_model_root": "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models",
+    "vehicle_model": "iris_depth_camera",
+    "max_tilt_deg": 45.0,
+    "tilt_basis": "Offline design envelope; PX4-XTDrone MPC_TILTMAX_AIR source default is 45 degrees. Runtime tilt must be verified before flight; this does not change PX4 parameters.",
+    "safety_margin_xy_m": 0.1,
+    "safety_margin_z_m": 0.1,
+    "margin_basis": "Explicit offline design allowance, not a measured tracking-error bound. Must be verified against tracking and registration error before flight.",
+    "cell_policy": "Every point of a free voxel cell is safe for the configured cylinder envelope; touching blocked cells counts as collision.",
+    "critical_passages": [
+      {
+        "name": "east_room_door",
+        "axis": 0,
+        "crossing_range": [
+          5.8,
+          7.2
+        ],
+        "width_range": [
+          -10.5,
+          -8.0
+        ],
+        "preferred_width": -9.0,
+        "preferred_z": 1.05
+      },
+      {
+        "name": "southeast_room_door",
+        "axis": 0,
+        "crossing_range": [
+          5.8,
+          7.2
+        ],
+        "width_range": [
+          -24.0,
+          -21.5
+        ],
+        "preferred_width": -23.0,
+        "preferred_z": 1.05
+      },
+      {
+        "name": "central_room_entry",
+        "axis": 0,
+        "crossing_range": [
+          2.0,
+          4.0
+        ],
+        "width_range": [
+          -15.0,
+          -12.0
+        ],
+        "preferred_width": -13.5,
+        "preferred_z": 1.05
+      },
+      {
+        "name": "east_corridor",
+        "axis": 1,
+        "crossing_range": [
+          -6.0,
+          -4.0
+        ],
+        "width_range": [
+          3.0,
+          6.5
+        ],
+        "preferred_width": 4.0,
+        "preferred_z": 1.05
+      },
+      {
+        "name": "west_corridor",
+        "axis": 1,
+        "crossing_range": [
+          -6.0,
+          -4.0
+        ],
+        "width_range": [
+          -6.5,
+          -3.0
+        ],
+        "preferred_width": -5.0,
+        "preferred_z": 1.05
+      },
+      {
+        "name": "lobby_approach",
+        "axis": 1,
+        "crossing_range": [
+          7.0,
+          9.0
+        ],
+        "width_range": [
+          -3.5,
+          3.5
+        ],
+        "preferred_width": 0.0,
+        "preferred_z": 1.05
+      }
+    ]
+  },
+  "vehicle_envelope_file": "vehicle_envelope.json",
+  "vehicle_envelope_sha256": "d67f16ee38f7ac73916505d731a7630919336a4947eb484ba5bd8b35e85c1845",
+  "map_sha256": "051f4dd69cbaff6dae897529cc838647dd5cb38187d196b6c1b1876c61c6102a",
+  "counts": {
+    "raw_occupied": 5838655,
+    "indoor_free": 3732837,
+    "planning_free": 1337738,
+    "original_domain": 4060320,
+    "eroded_domain": 2509080
+  },
+  "flight_ready": false,
+  "validity_conditions": [
+    "Configured vehicle geometry; any yaw, tilt <= configured maximum.",
+    "Actual position/registration error must fit the configured safety allowance before flight.",
+    "M5 registration and downstream trajectory collision validation remain required."
+  ]
+}

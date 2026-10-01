@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="world"/><arg name="gui" default="true"/><arg name="sdf" default="iris_depth_camera"/>
+  <arg name="x" default="0"/><arg name="y" default="0"/><arg name="z" default="0.35"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="gui" value="$(arg gui)"/><arg name="world_name" value="$(arg world)"/><arg name="paused" value="false"/>
+  </include>
+  <group ns="iris_0">
+    <include file="$(find px4)/launch/single_vehicle_spawn_xtd.launch">
+      <arg name="x" value="$(arg x)"/><arg name="y" value="$(arg y)"/><arg name="z" value="$(arg z)"/>
+      <arg name="R" value="0"/><arg name="P" value="0"/><arg name="Y" value="0"/>
+      <arg name="vehicle" value="iris"/><arg name="sdf" value="$(arg sdf)"/>
+      <arg name="mavlink_udp_port" value="18570"/><arg name="mavlink_tcp_port" value="4560"/>
+      <arg name="ID" value="0"/><arg name="ID_in_group" value="0"/>
+    </include>
+    <include file="$(find mavros)/launch/px4.launch">
+      <arg name="fcu_url" value="udp://:24540@localhost:34580"/><arg name="gcs_url" value=""/>
+      <arg name="tgt_system" value="1"/><arg name="tgt_component" value="1"/>
+    </include>
+  </group>
+</launch>

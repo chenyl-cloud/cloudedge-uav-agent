@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ego_xtdrone_integration</name>
+  <version>0.1.0</version>
+  <description>Test-only adapters between XTDrone simulation state and EGO Planner.</description>
+
+  <maintainer email="yongling@example.com">yongling</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>gazebo_msgs</depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rosgraph</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>topic_tools</exec_depend>
+  <exec_depend>traj_utils</exec_depend>
+  <exec_depend>quadrotor_msgs</exec_depend>
+</package>

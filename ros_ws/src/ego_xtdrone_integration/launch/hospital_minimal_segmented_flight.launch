@@ -1,0 +1,105 @@
+<launch>
+  <!-- Defaults preserve R1 fixed-goal behavior; R2 opts into one A* waypoint. -->
+  <arg name="run_supervisor" default="false"/>
+  <arg name="run_ground_truth_pose_source" default="true"/>
+  <arg name="run_handoff" default="false"/>
+  <arg name="goal_source" default="fixed"/>
+  <arg name="first_waypoint_only" default="true"/>
+  <arg name="max_handoff_goals" default="1"/>
+  <arg name="lookahead_m" default="2.0"/>
+  <arg name="diagnostic_stage_dump" default="false"/>
+  <arg name="world_min_x" default="3.70"/>
+  <arg name="world_max_x" default="5.20"/>
+  <arg name="world_min_y" default="-3.30"/>
+  <arg name="world_max_y" default="-2.60"/>
+  <arg name="world_path" default="$(find ego_xtdrone_integration)/hospital_astar/local/astar_global/voxels/planning/short_corridor_world_path_r2_z1p00.json"/>
+  <arg name="takeoff_z" default="1.0"/>
+  <arg name="goal_x" default="4.85"/>
+  <arg name="goal_y" default="-2.95"/>
+  <arg name="goal_z" default="1.0"/>
+  <arg name="result_path" default="/tmp/hospital_minimal_r1_result.json"/>
+
+  <node if="$(arg run_ground_truth_pose_source)" pkg="ego_xtdrone_integration" type="hospital_ground_truth_pose_source.py"
+        name="hospital_minimal_world_truth" output="screen"/>
+  <node pkg="ego_xtdrone_integration" type="hospital_world_gate_pose.py"
+        name="hospital_world_gate_pose" output="screen"/>
+  <node pkg="topic_tools" type="relay" name="hospital_minimal_fsm_odom_relay"
+        args="/iris_0/odometry /vins_estimator/odometry"/>
+  <node pkg="topic_tools" type="relay" name="hospital_minimal_grid_odom_relay"
+        args="/iris_0/odometry /xtdrone/iris_0/vins_estimator/odometry"/>
+  <node pkg="topic_tools" type="relay" name="hospital_minimal_camera_pose_relay"
+        args="/iris_0/camera/pose /iris_0/camera_pose"/>
+  <node pkg="topic_tools" type="relay" name="hospital_minimal_depth_relay"
+        args="/camera/depth/image_raw /iris_0/hospital_depth/image_raw"/>
+
+  <!-- Keep the Phase6 EGO parameters; R1 changes the frame boundary only. -->
+  <include file="$(find ego_planner)/launch/advanced_param_xtdrone.xml">
+    <arg name="drone_id" value="0"/>
+    <arg name="map_size_x_" value="20"/><arg name="map_size_y_" value="20"/><arg name="map_size_z_" value="5"/>
+    <arg name="odometry_topic" value="vins_estimator/odometry"/>
+    <arg name="camera_pose_topic" value="camera_pose"/>
+    <arg name="depth_topic" value="hospital_depth/image_raw"/>
+    <arg name="cloud_topic" value="hospital_minimal_unused_cloud"/>
+    <arg name="cx" value="320.5"/><arg name="cy" value="240.5"/>
+    <arg name="fx" value="565.6009"/><arg name="fy" value="565.6009"/>
+    <arg name="max_vel" value="0.5"/><arg name="max_acc" value="0.8"/>
+    <arg name="planning_horizon" value="7.5"/>
+    <arg name="use_distinctive_trajs" value="true"/>
+    <arg name="diagnostic_stage_dump" value="$(arg diagnostic_stage_dump)"/><arg name="flight_type" value="1"/>
+    <arg name="point_num" value="1"/>
+    <arg name="point0_x" value="0"/><arg name="point0_y" value="0"/><arg name="point0_z" value="1"/>
+    <arg name="point1_x" value="0"/><arg name="point1_y" value="0"/><arg name="point1_z" value="1"/>
+    <arg name="point2_x" value="0"/><arg name="point2_y" value="0"/><arg name="point2_z" value="1"/>
+    <arg name="point3_x" value="0"/><arg name="point3_y" value="0"/><arg name="point3_z" value="1"/>
+    <arg name="point4_x" value="0"/><arg name="point4_y" value="0"/><arg name="point4_z" value="1"/>
+    <arg name="obj_num_set" value="0"/>
+  </include>
+  <param name="/iris_0_ego_planner_node/fsm/thresh_replan_time" value="0.5" type="double"/>
+  <param name="/iris_0_ego_planner_node/fsm/thresh_no_replan_meter" value="0.2" type="double"/>
+
+  <node pkg="ego_planner" type="traj_server" name="hospital_minimal_traj_server" output="screen">
+    <remap from="position_cmd" to="/hospital_minimal/private_raw_world_pos_cmd"/>
+    <remap from="pose_cmd" to="/hospital_minimal/private_raw_world_pose"/>
+    <remap from="~planning/bspline" to="/xtdrone/iris_0/planning/bspline"/>
+    <param name="traj_server/time_forward" value="1.0" type="double"/>
+  </node>
+  <node pkg="ego_xtdrone_integration" type="ego_trajectory_lifecycle_gate.py"
+        name="iris_0_ego_lifecycle_gate" output="screen">
+    <param name="vehicle" value="iris_0"/><param name="dry_run" value="false"/>
+    <param name="preflight_hold_altitude" value="1.0"/>
+    <param name="goal_tolerance" value="0.2"/>
+    <param name="stop_velocity" value="0.05"/>
+    <param name="stop_acceleration" value="0.1"/>
+    <param name="planner_quiet_time" value="1.25"/>
+    <param name="allow_rearm_from_completed_holding"
+           value="$(eval arg('goal_source') == 'handoff' and int(arg('max_handoff_goals')) > 1)"/>
+    <param name="raw_position_command_topic" value="/hospital_minimal/private_raw_world_pos_cmd"/>
+    <param name="raw_pose_topic" value="/hospital_minimal/private_raw_world_pose"/>
+    <param name="local_pose_topic" value="/hospital_runtime/world_pose"/>
+    <param name="local_velocity_topic" value="/hospital_runtime/world_velocity"/>
+  </node>
+  <node pkg="ego_xtdrone_integration" type="hospital_world_to_mavros_bridge.py"
+        name="hospital_world_to_mavros_bridge" output="screen" required="true"/>
+  <node if="$(arg run_handoff)" pkg="ego_xtdrone_integration"
+        type="hospital_astar_handoff.py" name="hospital_astar_handoff" output="screen" required="true">
+    <param name="world_path" value="$(arg world_path)"/>
+    <param name="allow_armed" value="true"/>
+    <param name="first_waypoint_only" value="$(arg first_waypoint_only)"/>
+    <param name="require_supervisor_authorization" value="true"/>
+    <param name="lookahead_m" value="$(arg lookahead_m)"/>
+  </node>
+  <node if="$(arg run_supervisor)" pkg="ego_xtdrone_integration"
+        type="phase6_low_risk_flight_supervisor.py" name="hospital_minimal_supervisor"
+        output="screen" required="true">
+    <param name="hover_frame" value="world"/><param name="goal_source" value="$(arg goal_source)"/>
+    <param name="takeoff_z" value="$(arg takeoff_z)"/>
+    <param name="world_min_x" value="$(arg world_min_x)"/>
+    <param name="world_max_x" value="$(arg world_max_x)"/>
+    <param name="world_min_y" value="$(arg world_min_y)"/>
+    <param name="world_max_y" value="$(arg world_max_y)"/>
+    <param name="max_handoff_goals" value="$(arg max_handoff_goals)"/>
+    <param name="goal_x" value="$(arg goal_x)"/><param name="goal_y" value="$(arg goal_y)"/>
+    <param name="goal_z" value="$(arg goal_z)"/>
+    <param name="result_path" value="$(arg result_path)"/>
+  </node>
+</launch>

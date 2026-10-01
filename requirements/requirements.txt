@@ -1,0 +1,28 @@
+# 从当前 agent-env 与正式源码导入整理的直接依赖，不是完整环境导出。
+# Python 3.10.21；版本为整理时本机实际安装值，未做干净环境重新安装验收。
+# ROS、MAVROS、Gazebo 和 EGO C++ 依赖由系统软件包提供，不从 pip 安装。
+
+# Agent 与 Qwen 兼容接口
+langchain==0.3.27
+langchain-core==0.3.80
+langchain-openai==0.3.35
+langgraph==0.6.11
+openai==1.109.1
+httpx[socks]==0.28.1
+ipython==8.39.0
+
+# 知识处理、数值计算与 ROS Python 辅助依赖
+jieba==0.42.1
+numpy==2.2.6
+scikit-learn==1.7.2
+PyYAML==6.0.3
+pyquaternion==0.9.9
+rospkg==1.6.1
+
+# 感知代码接口；不包含或下载任何模型权重
+Pillow==12.3.0
+opencv-python==5.0.0.93
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.46.3
+ultralytics==8.3.55

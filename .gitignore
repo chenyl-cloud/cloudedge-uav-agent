@@ -1,0 +1,73 @@
+# Credentials: keep only deliberately reviewed examples
+.env
+.env.*
+*.env
+qwen.env
+*qwen.env.*
+!*.env.example
+!config/qwen.env.example
+credentials/
+secrets/
+*api_key*
+*api-key*
+*.pem
+*.key
+
+# Python / development caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# ROS / Gazebo / PX4 generated data
+build/
+devel/
+install/
+logs/
+log/
+*.log
+*.bag
+*.bag.*
+*.ulg
+*.tar
+*.tar.gz
+*.tgz
+
+# Runtime output and temporary experiments
+artifacts/
+provenance/
+runs/
+results/
+runtime_results/
+result.json
+stdout.log
+stderr.log
+tmp/
+.temp/
+*.tmp
+*.swp
+
+# Downloaded inference weights and caches
+.cache/
+huggingface/
+hub/
+model_cache/
+model_downloads/
+*.pt
+*.pth
+*.safetensors
+pytorch_model.bin
+*.onnx
+*.ckpt
+*.engine
+pytorch_model*.bin
+agent/uav_control/yolov8/
+agent/uav_control/owlvit-base-patch32/
+
+# Editor / platform files
+.vscode/
+.idea/
+.DS_Store

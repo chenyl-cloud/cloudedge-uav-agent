@@ -1,0 +1,83 @@
+{
+  "model": "iris_depth_camera",
+  "reference": "SDF model origin / iris base_link",
+  "level_radius_xy_m": 0.3888189261469497,
+  "level_half_height_z_m": 0.06703685224056244,
+  "max_tilt_deg": 45.0,
+  "tilted_radius_xy_m": 0.3945555688219216,
+  "tilted_half_height_z_m": 0.32233871214088183,
+  "parts": [
+    {
+      "name": "gps/link/visual",
+      "radius_xy_m": 0.11,
+      "half_height_z_m": 0.001
+    },
+    {
+      "name": "iris/base_link/collision",
+      "radius_xy_m": 0.3323401871576773,
+      "half_height_z_m": 0.055
+    },
+    {
+      "name": "iris/base_link/visual",
+      "radius_xy_m": 0.2733510325758124,
+      "half_height_z_m": 0.06703685224056244
+    },
+    {
+      "name": "iris/rotor_0/collision",
+      "radius_xy_m": 0.38353864678361277,
+      "half_height_z_m": 0.0255
+    },
+    {
+      "name": "iris/rotor_0/visual",
+      "radius_xy_m": 0.3888189261469497,
+      "half_height_z_m": 0.028023539
+    },
+    {
+      "name": "iris/rotor_1/collision",
+      "radius_xy_m": 0.36653720883753127,
+      "half_height_z_m": 0.0255
+    },
+    {
+      "name": "iris/rotor_1/visual",
+      "radius_xy_m": 0.37181748820086813,
+      "half_height_z_m": 0.028023539
+    },
+    {
+      "name": "iris/rotor_2/collision",
+      "radius_xy_m": 0.38353864678361277,
+      "half_height_z_m": 0.0255
+    },
+    {
+      "name": "iris/rotor_2/visual",
+      "radius_xy_m": 0.38508374382639166,
+      "half_height_z_m": 0.028053937
+    },
+    {
+      "name": "iris/rotor_3/collision",
+      "radius_xy_m": 0.36653720883753127,
+      "half_height_z_m": 0.0255
+    },
+    {
+      "name": "iris/rotor_3/visual",
+      "radius_xy_m": 0.3680823058803102,
+      "half_height_z_m": 0.028053937
+    },
+    {
+      "name": "depth_camera/link/visual",
+      "radius_xy_m": 0.12296773274857148,
+      "half_height_z_m": 0.01
+    }
+  ],
+  "source_sha256": {
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/iris_depth_camera/iris_depth_camera.sdf": "4963a5d7c19674c87060084a269d516a4fbcea557aaa8f112f1d8686cee8153a",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/iris/iris.sdf": "366bf1264ce86c0c65b837a5323410c7cd695b0ffa23cdd29e6c52f6315dc00e",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/gps/gps.sdf": "ed28b2b88fb667218d2e9c360fac77bd7cd73b4c620a1bd4237b690ddb146a99",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/iris/meshes/iris.stl": "11a9a1453723182f812e4ca0def829b18272a0dfc1145d2c3e28f8c6210cea7b",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/iris/meshes/iris_prop_ccw.dae": "5f8b01668ee24a5b663ca8c4dd56e294fd6480db7eec1e5a7c11e45ba9004e99",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/iris/meshes/iris_prop_cw.dae": "6cbc686772dccd46253fb65ece000e7ffa6a74b9c097bda349884bd1e78cd879",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/depth_camera/depth_camera.sdf": "ae72a042b3a93a71ee9d6ccbc23d33666b739017284be1c0244ba4eaf1e47dc5",
+    "/home/yongling/projects/PX4-Autopilot-XTDrone/Tools/sitl_gazebo/models/realsense_camera/meshes/realsense.dae": "df88d7930c0f0fdcc80c9eb3e19f2af8296a965e8e6db055ef3bb8e0df14fb85"
+  },
+  "inflation_xy": 0.49455556882192164,
+  "inflation_z": 0.4223387121408818
+}

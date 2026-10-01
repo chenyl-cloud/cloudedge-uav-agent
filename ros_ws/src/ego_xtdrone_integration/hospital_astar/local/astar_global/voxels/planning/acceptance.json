@@ -1,0 +1,342 @@
+{
+  "passed": true,
+  "safety_acceptance_passed": true,
+  "stage": "M4 current-world offline planning-map acceptance",
+  "checks": {
+    "all_free_cells_obstacle_safe": true,
+    "all_free_cells_domain_safe": true,
+    "nonempty_free_map": true,
+    "source_blocked_cells_preserved": true,
+    "domain_only_shrinks": true,
+    "start_free": true,
+    "clearance_east_room_door": true,
+    "clearance_southeast_room_door": true,
+    "clearance_central_room_entry": true,
+    "clearance_east_corridor": true,
+    "clearance_west_corridor": true,
+    "clearance_lobby_approach": true,
+    "blocked_north_opening": true,
+    "blocked_outside": true,
+    "blocked_wall": true,
+    "domain_probe_floor_near": true,
+    "domain_probe_floor_inset": true,
+    "domain_probe_ceiling_near": true,
+    "domain_probe_ceiling_inset": true,
+    "domain_probe_outer_wall_near": true,
+    "domain_probe_outer_wall_inset": true,
+    "domain_probe_elevator_near": true,
+    "domain_probe_elevator_inset": true,
+    "inputs_unchanged": true,
+    "saved_contract": true
+  },
+  "independent_full_grid_certificate": {
+    "free_cells_checked": 1337738,
+    "obstacle_unsafe_free_cells": 0,
+    "domain_unsafe_free_cells": 0,
+    "reachable_cells": 1121343
+  },
+  "routes": [],
+  "critical_clearances": [
+    {
+      "name": "east_room_door",
+      "axis": 0,
+      "crossing_range": [
+        5.8,
+        7.2
+      ],
+      "width_range": [
+        -10.5,
+        -8.0
+      ],
+      "preferred_width": -9.0,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 52,
+      "selected_crossing_world": [
+        6.5,
+        -9.049999999999997,
+        1.0499999999999998
+      ],
+      "raw_aperture_width_m": 1.4000000000000001,
+      "raw_aperture_height_m": 2.3000000000000003,
+      "planning_center_cell_width_m": 0.4,
+      "planning_center_cell_height_m": 1.3,
+      "planning_width_interval_m": [
+        -9.299999999999997,
+        -8.899999999999999
+      ],
+      "planning_z_interval_m": [
+        0.5,
+        1.8000000000000007
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    },
+    {
+      "name": "southeast_room_door",
+      "axis": 0,
+      "crossing_range": [
+        5.8,
+        7.2
+      ],
+      "width_range": [
+        -24.0,
+        -21.5
+      ],
+      "preferred_width": -23.0,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 52,
+      "selected_crossing_world": [
+        6.5,
+        -23.049999999999997,
+        1.0499999999999998
+      ],
+      "raw_aperture_width_m": 1.4000000000000001,
+      "raw_aperture_height_m": 2.3000000000000003,
+      "planning_center_cell_width_m": 0.4,
+      "planning_center_cell_height_m": 1.3,
+      "planning_width_interval_m": [
+        -23.299999999999997,
+        -22.9
+      ],
+      "planning_z_interval_m": [
+        0.5,
+        1.8000000000000007
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    },
+    {
+      "name": "central_room_entry",
+      "axis": 0,
+      "crossing_range": [
+        2.0,
+        4.0
+      ],
+      "width_range": [
+        -15.0,
+        -12.0
+      ],
+      "preferred_width": -13.5,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 270,
+      "selected_crossing_world": [
+        3.0,
+        -13.75,
+        1.0499999999999998
+      ],
+      "raw_aperture_width_m": 2.8000000000000003,
+      "raw_aperture_height_m": 3.0,
+      "planning_center_cell_width_m": 1.3,
+      "planning_center_cell_height_m": 2.0,
+      "planning_width_interval_m": [
+        -15.0,
+        -13.7
+      ],
+      "planning_z_interval_m": [
+        0.5,
+        2.5
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    },
+    {
+      "name": "east_corridor",
+      "axis": 1,
+      "crossing_range": [
+        -6.0,
+        -4.0
+      ],
+      "width_range": [
+        3.0,
+        6.5
+      ],
+      "preferred_width": 4.0,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 350,
+      "selected_crossing_world": [
+        4.150000000000002,
+        -5.0,
+        1.0499999999999998
+      ],
+      "raw_aperture_width_m": 2.8000000000000003,
+      "raw_aperture_height_m": 3.0,
+      "planning_center_cell_width_m": 1.7000000000000002,
+      "planning_center_cell_height_m": 2.0,
+      "planning_width_interval_m": [
+        4.100000000000001,
+        5.800000000000001
+      ],
+      "planning_z_interval_m": [
+        0.5,
+        2.5
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    },
+    {
+      "name": "west_corridor",
+      "axis": 1,
+      "crossing_range": [
+        -6.0,
+        -4.0
+      ],
+      "width_range": [
+        -6.5,
+        -3.0
+      ],
+      "preferred_width": -5.0,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 350,
+      "selected_crossing_world": [
+        -5.05,
+        -5.0,
+        1.0499999999999998
+      ],
+      "raw_aperture_width_m": 2.8000000000000003,
+      "raw_aperture_height_m": 3.0,
+      "planning_center_cell_width_m": 1.7000000000000002,
+      "planning_center_cell_height_m": 2.0,
+      "planning_width_interval_m": [
+        -5.8999999999999995,
+        -4.199999999999999
+      ],
+      "planning_z_interval_m": [
+        0.5,
+        2.5
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    },
+    {
+      "name": "lobby_approach",
+      "axis": 1,
+      "crossing_range": [
+        7.0,
+        9.0
+      ],
+      "width_range": [
+        -3.5,
+        3.5
+      ],
+      "preferred_width": 0.0,
+      "preferred_z": 1.05,
+      "passed": true,
+      "free_crossing_cells": 907,
+      "selected_crossing_world": [
+        0.15000000000000036,
+        8.0,
+        2.25
+      ],
+      "raw_aperture_width_m": 17.8,
+      "raw_aperture_height_m": 1.3,
+      "planning_center_cell_width_m": 3.4000000000000004,
+      "planning_center_cell_height_m": 0.30000000000000004,
+      "planning_width_interval_m": [
+        0.10000000000000142,
+        3.5
+      ],
+      "planning_z_interval_m": [
+        2.2,
+        2.5
+      ],
+      "note": "Width/height are orthogonal cuts through the selected safe crossing; not a claimed free rectangle. Width is clipped to the review window."
+    }
+  ],
+  "domain_boundary_probes": [
+    {
+      "name": "floor_near",
+      "world": [
+        4.05,
+        -2.95,
+        0.25
+      ],
+      "original_domain": true,
+      "safe_domain": false,
+      "expected": false
+    },
+    {
+      "name": "floor_inset",
+      "world": [
+        4.05,
+        -2.95,
+        0.65
+      ],
+      "original_domain": true,
+      "safe_domain": true,
+      "expected": true
+    },
+    {
+      "name": "ceiling_near",
+      "world": [
+        4.05,
+        -2.95,
+        2.75
+      ],
+      "original_domain": true,
+      "safe_domain": false,
+      "expected": false
+    },
+    {
+      "name": "ceiling_inset",
+      "world": [
+        4.05,
+        -2.95,
+        2.35
+      ],
+      "original_domain": true,
+      "safe_domain": true,
+      "expected": true
+    },
+    {
+      "name": "outer_wall_near",
+      "world": [
+        12.25,
+        -2.95,
+        1.05
+      ],
+      "original_domain": true,
+      "safe_domain": false,
+      "expected": false
+    },
+    {
+      "name": "outer_wall_inset",
+      "world": [
+        11.65,
+        -2.95,
+        1.05
+      ],
+      "original_domain": true,
+      "safe_domain": true,
+      "expected": true
+    },
+    {
+      "name": "elevator_near",
+      "world": [
+        0.05,
+        19.05,
+        1.05
+      ],
+      "original_domain": true,
+      "safe_domain": false,
+      "expected": false
+    },
+    {
+      "name": "elevator_inset",
+      "world": [
+        0.05,
+        18.55,
+        1.05
+      ],
+      "original_domain": true,
+      "safe_domain": true,
+      "expected": true
+    }
+  ],
+  "map_sha256": "051f4dd69cbaff6dae897529cc838647dd5cb38187d196b6c1b1876c61c6102a",
+  "start_world": [
+    4.05,
+    -2.95,
+    1.05
+  ],
+  "scope": "No ROS, live registration, or flight. Independent full-grid collision certificate; A* route checked separately."
+}

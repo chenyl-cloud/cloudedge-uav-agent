@@ -1,0 +1,41 @@
+<launch>
+  <arg name="dry_run" default="true"/>
+  <arg name="max_vel" default="1.0"/>
+  <arg name="max_acc" default="2.0"/>
+  <arg name="replan_time" default="0.5"/>
+  <arg name="no_replan_distance" default="0.2"/>
+  <arg name="preflight_hold_altitude" default="-1.0"/>
+  <!--
+    Hospital Phase 4 dry run: planner and traj_server are live, but the
+    XTDrone communication bridge is deliberately absent. traj_server publishes
+    only to private raw topics; the lifecycle gate is the sole potential
+    publisher on production control topics and is disabled by default.
+  -->
+  <include file="$(find ego_xtdrone_integration)/launch/hospital_phase3_nonflight_planner.launch">
+    <arg name="max_vel" value="$(arg max_vel)"/>
+    <arg name="max_acc" value="$(arg max_acc)"/>
+    <arg name="replan_time" value="$(arg replan_time)"/>
+    <arg name="no_replan_distance" value="$(arg no_replan_distance)"/>
+  </include>
+
+  <node pkg="ego_planner" name="iris_0_hospital_traj_server_phase4"
+        type="traj_server" output="screen">
+    <remap from="position_cmd" to="/ego_lifecycle/iris_0/raw/planning/pos_cmd"/>
+    <remap from="pose_cmd" to="/ego_lifecycle/iris_0/raw/cmd_pose_enu"/>
+    <remap from="~planning/bspline" to="/xtdrone/iris_0/planning/bspline"/>
+    <param name="traj_server/time_forward" value="1.0" type="double"/>
+  </node>
+
+  <!-- Keep this name for the existing supervisor's fixed service/topic paths. -->
+  <node pkg="ego_xtdrone_integration" name="iris_0_ego_lifecycle_gate"
+        type="ego_trajectory_lifecycle_gate.py" output="screen">
+    <param name="vehicle" value="iris_0"/>
+    <param name="goal_tolerance" value="0.2"/>
+    <param name="stop_velocity" value="0.05"/>
+    <param name="stop_acceleration" value="0.1"/>
+    <param name="planner_quiet_time" value="1.25"/>
+    <param name="hold_publish_duration" value="0.5"/>
+    <param name="preflight_hold_altitude" value="$(arg preflight_hold_altitude)"/>
+    <param name="dry_run" value="$(arg dry_run)"/>
+  </node>
+</launch>

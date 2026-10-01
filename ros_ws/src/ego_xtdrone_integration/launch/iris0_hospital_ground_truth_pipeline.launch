@@ -1,0 +1,8 @@
+<launch>
+  <node pkg="ego_xtdrone_integration"
+        type="hospital_ground_truth_pose_source.py"
+        name="iris_0_hospital_ground_truth_pose_source"
+        output="screen"/>
+
+  <include file="$(find ego_xtdrone_integration)/launch/iris0_ground_truth_adapter.launch"/>
+</launch>

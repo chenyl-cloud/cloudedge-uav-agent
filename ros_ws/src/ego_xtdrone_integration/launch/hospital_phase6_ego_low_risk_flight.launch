@@ -1,0 +1,51 @@
+<launch>
+  <!--
+    Hospital Phase 6 flight chain. No XTDrone communication bridge is started:
+    the lifecycle gate is the sole PositionCommand source and the adapter is
+    the sole MAVROS raw-local publisher. The optional supervisor is disabled
+    by default, so this launch does not automatically publish a horizontal EGO
+    goal. The first stage is limited to fixed-XY takeoff and hover at takeoff_z.
+  -->
+  <arg name="max_vel" default="0.5"/>
+  <arg name="max_acc" default="0.8"/>
+  <arg name="replan_time" default="0.5"/>
+  <arg name="no_replan_distance" default="0.2"/>
+  <arg name="takeoff_z" default="1.0"/>
+  <arg name="goal_x" default="1.5"/>
+  <arg name="goal_y" default="0.0"/>
+  <arg name="goal_z" default="1.0"/>
+  <arg name="run_supervisor" default="false"/>
+
+  <include file="$(find ego_xtdrone_integration)/launch/hospital_phase4_traj_server_dryrun.launch">
+    <arg name="dry_run" value="false"/>
+    <arg name="max_vel" value="$(arg max_vel)"/>
+    <arg name="max_acc" value="$(arg max_acc)"/>
+    <arg name="replan_time" value="$(arg replan_time)"/>
+    <arg name="no_replan_distance" value="$(arg no_replan_distance)"/>
+    <arg name="preflight_hold_altitude" value="$(arg takeoff_z)"/>
+  </include>
+
+  <node pkg="ego_xtdrone_integration"
+        type="position_command_to_mavros.py"
+        name="iris_0_hospital_position_command_to_mavros_flight"
+        output="screen"
+        required="true">
+    <param name="input_topic" value="/xtdrone/iris_0/planning/pos_cmd"/>
+    <param name="output_topic" value="/iris_0/mavros/setpoint_raw/local"/>
+    <param name="state_topic" value="/iris_0/mavros/state"/>
+    <param name="allow_real_mavros_output" value="true"/>
+    <param name="allow_armed_offboard_output" value="true"/>
+  </node>
+
+  <node if="$(arg run_supervisor)"
+        pkg="ego_xtdrone_integration"
+        type="phase6_low_risk_flight_supervisor.py"
+        name="hospital_phase6_low_risk_flight_supervisor"
+        output="screen"
+        required="true">
+    <param name="takeoff_z" value="$(arg takeoff_z)"/>
+    <param name="goal_x" value="$(arg goal_x)"/>
+    <param name="goal_y" value="$(arg goal_y)"/>
+    <param name="goal_z" value="$(arg goal_z)"/>
+  </node>
+</launch>

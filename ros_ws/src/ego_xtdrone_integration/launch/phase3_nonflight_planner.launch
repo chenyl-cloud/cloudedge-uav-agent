@@ -1,0 +1,68 @@
+<launch>
+  <!-- Planning-only integration: no traj_server and no XTDrone communication bridge. -->
+  <arg name="map_size_x" default="20"/>
+  <arg name="map_size_y" default="20"/>
+  <arg name="map_size_z" default="5"/>
+  <arg name="max_vel" default="1.0"/>
+  <arg name="max_acc" default="2.0"/>
+  <!-- Keep replanning active through the braking region on short missions. -->
+  <arg name="replan_time" default="0.5"/>
+  <arg name="no_replan_distance" default="0.2"/>
+
+  <include file="$(find ego_xtdrone_integration)/launch/iris0_ground_truth_adapter.launch"/>
+
+  <node pkg="tf" type="static_transform_publisher" name="iris_0_map_to_world_phase3"
+        args="0 0 0 0 0 0 /map /world 40"/>
+  <node pkg="tf" type="static_transform_publisher" name="iris_0_world_to_ground_plane_phase3"
+        args="0 0 0 0 0 0 /world /ground_plane 40"/>
+
+  <include file="$(find ego_planner)/launch/advanced_param_xtdrone.xml">
+    <arg name="drone_id" value="0"/>
+    <arg name="map_size_x_" value="$(arg map_size_x)"/>
+    <arg name="map_size_y_" value="$(arg map_size_y)"/>
+    <arg name="map_size_z_" value="$(arg map_size_z)"/>
+    <arg name="odometry_topic" value="vins_estimator/odometry"/>
+    <arg name="camera_pose_topic" value="camera_pose"/>
+    <arg name="depth_topic" value="realsense/depth_camera/depth/image_raw"/>
+    <arg name="cloud_topic" value="phase3_unused_cloud"/>
+
+    <arg name="cx" value="320.5"/>
+    <arg name="cy" value="240.5"/>
+    <arg name="fx" value="554.254691191187"/>
+    <arg name="fy" value="554.254691191187"/>
+
+    <arg name="max_vel" value="$(arg max_vel)"/>
+    <arg name="max_acc" value="$(arg max_acc)"/>
+    <arg name="planning_horizon" value="7.5"/>
+    <arg name="use_distinctive_trajs" value="true"/>
+
+    <!-- Manual goal mode prevents planning until an explicit Phase 3 goal is published. -->
+    <arg name="flight_type" value="1"/>
+    <arg name="point_num" value="1"/>
+    <arg name="point0_x" value="0"/>
+    <arg name="point0_y" value="0"/>
+    <arg name="point0_z" value="1"/>
+    <arg name="point1_x" value="0"/>
+    <arg name="point1_y" value="0"/>
+    <arg name="point1_z" value="1"/>
+    <arg name="point2_x" value="0"/>
+    <arg name="point2_y" value="0"/>
+    <arg name="point2_z" value="1"/>
+    <arg name="point3_x" value="0"/>
+    <arg name="point3_y" value="0"/>
+    <arg name="point3_z" value="1"/>
+    <arg name="point4_x" value="0"/>
+    <arg name="point4_y" value="0"/>
+    <arg name="point4_z" value="1"/>
+    <arg name="obj_num_set" value="0"/>
+  </include>
+
+  <!--
+    advanced_param_xtdrone.xml retains the upstream 1.0 s / 1.0 m defaults.
+    Override them only in this integration launch, without changing EGO core.
+  -->
+  <param name="/iris_0_ego_planner_node/fsm/thresh_replan_time"
+         value="$(arg replan_time)" type="double"/>
+  <param name="/iris_0_ego_planner_node/fsm/thresh_no_replan_meter"
+         value="$(arg no_replan_distance)" type="double"/>
+</launch>

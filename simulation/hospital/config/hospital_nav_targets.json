@@ -1,0 +1,9 @@
+{
+  "内侧诊室": {
+    "enabled": true,
+    "pose": [4.05, 3.95, 1.0],
+    "frame": "world",
+    "validated_by": "hospital_minimal_r4_l12_20260929_002759",
+    "goal_error_m": 0.0246
+  }
+}
